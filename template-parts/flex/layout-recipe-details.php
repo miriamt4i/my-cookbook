@@ -41,14 +41,14 @@ $instructions = get_sub_field('instructions');
   <div class="recipe-detail-body">
     <?php if ($ingredients) : ?>
       <div class="recipe-detail-ingredients">
-        <h2>Ingredients</h2>
+        <h2>Zutaten</h2>
         <?php echo wp_kses_post($ingredients); ?>
       </div>
     <?php endif; ?>
 
     <?php if ($instructions) : ?>
       <div class="recipe-detail-instructions">
-        <h2>Instruction</h2>
+        <h2>Zubereitung</h2>
         <?php echo wp_kses_post($instructions); ?>
       </div>
     <?php endif; ?>

@@ -6,18 +6,25 @@ if (empty($categories)) {
 }
 
 $is_front_page = is_front_page();
-$is_categories_page = is_page('recipe-categories');
+$is_categories_page = is_page(201);
 
-$wrapper_class = 'row g-4';
+$wrapper_class = 'cookbook-links';
 
 if ($is_front_page) {
-  $wrapper_class .= ' home-links';
+  $wrapper_class .= ' cookbook-links--home';
 } elseif ($is_categories_page) {
-  $wrapper_class = 'category-overview';
+  $wrapper_class .= ' cookbook-links--categories';
 }
 ?>
 
+<?php if ($is_categories_page) : ?>
+  <h1 class="cookbook-categories-title">
+    Was möchtest du zubereiten?
+  </h1>
+<?php endif; ?>
+
 <div class="<?php echo esc_attr($wrapper_class); ?>">
+
   <?php foreach ($categories as $category) : ?>
     <?php
     $link = $category['link'] ?? [];
@@ -32,49 +39,64 @@ if ($is_front_page) {
 
     $new_tab = ($link['target'] ?? '') === '_blank';
 
-    $column_class = $is_categories_page
-      ? 'category-overview-item'
-      : 'col-12 col-sm-6 col-lg-3';
-
-    $card_class = 'card text-decoration-none';
+    $card_class = 'cookbook-link';
 
     if ($is_front_page) {
-      $card_class .= ' home-teaser';
+      $card_class .= ' cookbook-link--home';
     } elseif ($is_categories_page) {
-      $card_class .= ' category-teaser h-100';
-    } else {
-      $card_class .= ' h-100';
+      $card_class .= ' cookbook-link--category';
+    }
+
+    if (!$image_id) {
+      $card_class .= ' cookbook-link--no-image';
     }
     ?>
 
-    <div class="<?php echo esc_attr($column_class); ?>">
-      <a class="<?php echo esc_attr($card_class); ?>"
-         href="<?php echo $url; ?>"
-         <?php if ($new_tab) : ?>
-           target="_blank" rel="noopener noreferrer"
-         <?php endif; ?>>
+    <div class="cookbook-links-item">
+      <a
+        class="<?php echo esc_attr($card_class); ?>"
+        href="<?php echo $url; ?>"
+        <?php if ($new_tab) : ?>
+          target="_blank"
+          rel="noopener noreferrer"
+        <?php endif; ?>
+      >
 
         <?php if ($image_id) : ?>
-          <?php
-          echo wp_get_attachment_image($image_id, 'medium_large', false, [
-            'class' => 'card-img-top',
-            'alt'   => '',
-          ]);
-          ?>
+          <span class="cookbook-link-visual" aria-hidden="true">
+            <?php
+            echo wp_get_attachment_image(
+              $image_id,
+              'medium_large',
+              false,
+              array(
+                'class' => 'cookbook-link-image',
+                'alt'   => '',
+              )
+            );
+            ?>
+          </span>
         <?php endif; ?>
 
-        <div class="card-body">
-          <h2 class="h4 mb-0">
+        <div class="cookbook-link-body">
+          <h2 class="cookbook-link-title">
             <?php echo esc_html($title); ?>
           </h2>
 
-          <?php if (($is_front_page || $is_categories_page) && $description !== '') : ?>
-            <p class="<?php echo $is_front_page ? 'home-link-description' : 'category-description'; ?> mb-0">
+          <?php if ($is_front_page && $description !== '') : ?>
+            <p class="cookbook-link-description">
               <?php echo esc_html($description); ?>
             </p>
           <?php endif; ?>
         </div>
+
+        <span class="cookbook-link-arrow" aria-hidden="true">
+          &rarr;
+        </span>
+
       </a>
     </div>
+
   <?php endforeach; ?>
+
 </div>

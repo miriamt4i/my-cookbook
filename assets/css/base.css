@@ -1,7 +1,9 @@
 /*
  * Base
  */
-
+html {
+  scrollbar-gutter: stable both-edges;
+}
 *,
 *::before,
 *::after {
