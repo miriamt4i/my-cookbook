@@ -17,7 +17,7 @@ $instructions = get_sub_field('instructions');
       <?php endif; ?>
 
       <?php if ($title) : ?>
-        <h1 class="recipe-detail-title">
+        <h1 class="recipe-detail-title" lang="de">
           <?php echo esc_html($title); ?>
         </h1>
       <?php endif; ?>
