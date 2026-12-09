@@ -21,12 +21,13 @@ $body     = get_sub_field('text');
     ?>
   </div>
 
-  <div class="col-12 col-md-6">
-    <?php if ($headline): ?>
-      <h2 class="image-text-title mb-3">
-        <?php echo esc_html($headline); ?>
-      </h2>
-    <?php endif; ?>
+  <?php if ($headline): ?>
+  <?php if (is_page('ueber-mich')): ?>
+    <h1 class="image-text-title mb-3"><?php echo esc_html($headline); ?></h1>
+  <?php else: ?>
+    <h2 class="image-text-title mb-3"><?php echo esc_html($headline); ?></h2>
+  <?php endif; ?>
+<?php endif; ?>
 
     <?php if ($body): ?>
       <div class="rte">
