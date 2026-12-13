@@ -32,7 +32,8 @@ $instructions = get_sub_field('instructions');
         array(
           'class' => 'recipe-detail-image',
           'alt'   => '',
-        )
+          'sizes' => '(max-width: 767px) 96px, 120px',
+)
       );
       ?>
     <?php endif; ?>

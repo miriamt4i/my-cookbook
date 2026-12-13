@@ -49,7 +49,8 @@ if (empty($recipes)) {
             [
               'class' => 'recipe-card-image',
               'alt'   => '',
-            ]
+              'sizes' => '132px',
+]
           ); ?>
         <?php endif; ?>
 
