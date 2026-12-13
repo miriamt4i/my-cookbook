@@ -6,6 +6,12 @@ if (empty($recipes)) {
 }
 ?>
 
+<?php if (is_page(['vorspeise', 'hauptspeise', 'nachspeise', 'getraenke'])) : ?>
+  <h1 class="visually-hidden">
+    <?php echo esc_html(get_the_title(get_queried_object_id())); ?>
+  </h1>
+<?php endif; ?>
+
 <ul class="recipe-list list-unstyled">
   <?php foreach ($recipes as $recipe) : ?>
     <?php
@@ -50,7 +56,7 @@ if (empty($recipes)) {
               'class' => 'recipe-card-image',
               'alt'   => '',
               'sizes' => '132px',
-]
+            ]
           ); ?>
         <?php endif; ?>
 
